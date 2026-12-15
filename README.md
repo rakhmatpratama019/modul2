@@ -1,5 +1,19 @@
-# LAPORAN PRAKTIKUM STRUKTUR DATA MODUL 2
-## Profil Mahasiswa
+<div align="center">
+
+# 📘 LAPORAN PRAKTIKUM STRUKTUR DATA
+## Modul 02: Pengenalan Bahasa C++ (Bagian Kedua)
+
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![Modul](https://img.shields.io/badge/Modul-02-orange?style=for-the-badge)
+![Telkom](https://img.shields.io/badge/Telkom_University-Purwokerto-red?style=for-the-badge)
+
+**Array • Pointer • Function • Parameter • Procedure**
+
+</div>
+
+---
+
+## 👤 Profil Mahasiswa
 
 | Keterangan | Data |
 |---|---|
@@ -10,16 +24,24 @@
 | **Fakultas** | Fakultas Informatika |
 | **Perguruan Tinggi** | Telkom University Purwokerto |
 
+---
 
-## Modul 02 --- Array, Pointer, Function, Parameter, dan Procedure
-**Mata Kuliah:** Praktikum Struktur Data\
-**Universitas:** Telkom University\
-**Modul:** 02\
-**Topik:** Array, Pointer, Function, Parameter Fungsi, dan Procedure
+## 📑 Daftar Isi
 
-------------------------------------------------------------------------
+| Bagian | Isi |
+|---|---|
+| [A. Pendahuluan](#pendahuluan) | Gambaran dan tujuan praktikum |
+| [B. Dasar Teori](#teori) | Array, pointer, fungsi, prosedur, parameter |
+| [C. Guided](#guided) | [Array](#g1) · [Pointer](#g5) · [Function](#g9) · [Parameter](#g10) · [Procedure](#g11) |
+| [D. Unguided](#unguided) | [Soal 1](#s1) · [Soal 2](#s2) · [Soal 3](#s3) |
+| [E. Kesimpulan](#kesimpulan) | Rangkuman hasil praktikum |
+| [F. Daftar Pustaka](#pustaka) | Referensi |
 
-## A. Pendahuluan
+---
+
+<a id="pendahuluan"></a>
+
+## 📌 A. Pendahuluan
 
 Praktikum Modul 02 membahas dasar pengolahan data menggunakan **array**,
 **pointer**, **function**, **parameter fungsi**, dan **procedure** pada
@@ -42,7 +64,70 @@ utama modul.
 
 ------------------------------------------------------------------------
 
-# B. GUIDED
+<a id="teori"></a>
+
+# 📚 B. DASAR TEORI
+
+## 1. Array
+
+Array adalah kumpulan data bertipe sama yang disimpan dengan satu nama variabel pada lokasi memori berurutan. Setiap elemen diakses melalui indeks yang dimulai dari `0`, sehingga array berukuran 5 memiliki indeks `0` sampai `4`.
+
+| Jenis | Deklarasi | Gambaran |
+|---|---|---|
+| Satu dimensi | `int nilai[5];` | Satu deret data |
+| Dua dimensi | `int nilai[3][3];` | Tabel berisi baris dan kolom |
+| Banyak dimensi | `int data[2][3][3];` | Kumpulan tabel, atau susunan yang lebih dalam |
+
+## 2. Pointer dan Alamat Memori
+
+Setiap variabel menempati ruang di memori dan memiliki alamat. **Pointer** adalah variabel yang menyimpan alamat variabel lain.
+
+``` cpp
+int x = 87;
+int *px = &x;   // px menyimpan alamat x
+cout << *px;    // menampilkan 87
+```
+
+Operator `&` mengambil alamat, sedangkan `*` pada `*px` mengakses nilai di alamat tersebut (*dereference*). Pointer sendiri juga memiliki alamat.
+
+## 3. Pointer, Array, dan String
+
+Nama array pada banyak ekspresi diubah menjadi alamat elemen pertamanya. Jika `int *pa = &a[0];`, maka `pa + i` menunjuk `a[i]` dan `*(pa + i)` menghasilkan isinya.
+
+String gaya C adalah array `char` yang diakhiri karakter `\0`. Contohnya, `char nama[] = "strukdat";` berisi 8 huruf ditambah 1 karakter penutup.
+
+## 4. Fungsi
+
+Fungsi adalah blok kode untuk menjalankan tugas tertentu. Fungsi membuat program lebih terstruktur dan mengurangi pengulangan kode.
+
+``` cpp
+tipe_keluaran nama_fungsi(daftar_parameter) {
+    // pernyataan
+    return nilai;
+}
+```
+
+## 5. Prosedur
+
+Prosedur adalah istilah untuk fungsi yang tidak mengembalikan nilai. Dalam C++, prosedur ditulis sebagai fungsi bertipe `void`.
+
+## 6. Parameter Fungsi
+
+**Parameter formal** adalah variabel pada definisi fungsi, sedangkan **parameter aktual** adalah nilai atau variabel yang diberikan saat fungsi dipanggil.
+
+| Cara | Yang diterima fungsi | Nilai asli dapat berubah? |
+|---|---|---|
+| Call by value | Salinan nilai | Tidak |
+| Call by pointer | Alamat variabel | Ya |
+| Call by reference | Nama lain (alias) dari variabel asli | Ya |
+
+------------------------------------------------------------------------
+
+<a id="guided"></a>
+
+# 💻 C. GUIDED
+
+<a id="g1"></a>
 
 ## 1. Guided Array 1 --- Array Satu Dimensi
 
@@ -69,6 +154,12 @@ int main() {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_array1.png" alt="Screenshot guided array1" width="700">
+</p>
+
 ### Penjelasan
 
 Program `array1.cpp` merupakan contoh paling dasar dari **array satu
@@ -93,6 +184,8 @@ untuk menyimpan banyak data dengan tipe yang sama.
 -   Perulangan `for` untuk menampilkan seluruh elemen.
 
 ------------------------------------------------------------------------
+
+<a id="g2"></a>
 
 ## 2. Guided Array 2 --- Array Dua Dimensi
 
@@ -124,6 +217,12 @@ int main() {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_array2.png" alt="Screenshot guided array2" width="700">
+</p>
+
 ### Penjelasan
 
 Program `array2.cpp` memperkenalkan **array dua dimensi** dengan ukuran
@@ -148,6 +247,8 @@ diagonal utama matriks.
 -   Akses elemen tertentu menggunakan `nilai[baris][kolom]`.
 
 ------------------------------------------------------------------------
+
+<a id="g3"></a>
 
 ## 3. Guided Array 3 --- Array Tiga Dimensi
 
@@ -187,6 +288,12 @@ int main() {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_array3.png" alt="Screenshot guided array3" width="700">
+</p>
+
 ### Penjelasan
 
 Program `array3.cpp` mengembangkan konsep array menjadi **tiga
@@ -209,6 +316,8 @@ dimensi dapat ditampilkan.
 -   Akses data menggunakan `data[i][j][k]`.
 
 ------------------------------------------------------------------------
+
+<a id="g4"></a>
 
 ## 4. Guided Array 4 --- Array Empat Dimensi
 
@@ -249,6 +358,12 @@ int main() {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_array4.png" alt="Screenshot guided array4" width="700">
+</p>
+
 ### Penjelasan
 
 Program `array4.cpp` menunjukkan **array empat dimensi**. Deklarasi
@@ -271,7 +386,9 @@ dipelajari sebelumnya.
 
 ------------------------------------------------------------------------
 
-# 5. Guided Pointer 1 --- Nilai dan Alamat Memori
+<a id="g5"></a>
+
+## 5. Guided Pointer 1 --- Nilai dan Alamat Memori
 
 ### Coding
 
@@ -301,20 +418,27 @@ int main() {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_pointer1.png" alt="Screenshot guided pointer1" width="700">
+</p>
+
 ### Penjelasan
 
 Program `pointer1.cpp` memperkenalkan konsep **alamat memori**. Variabel
 `a` bertipe `char`, `j` bertipe `int`, dan `arr` merupakan array
-karakter. Operator `&` digunakan untuk mendapatkan alamat memori dari
-sebuah variabel. Oleh karena itu, `cout << &a` tidak menampilkan isi
-karakter `a`, tetapi menampilkan alamat tempat variabel tersebut
-disimpan di memori.
+karakter. Operator `&` digunakan untuk mendapatkan alamat memori.
+`cout << &j` menampilkan alamat variabel `j`.
 
-Pada array, `arr[3]` digunakan untuk mengakses nilai pada indeks keempat
-karena indeks array dimulai dari `0`. Sementara itu, `&(arr[4])`
-digunakan untuk mendapatkan alamat memori elemen `arr[4]`. Program ini
-menjadi dasar sebelum masuk ke pembahasan pointer yang benar-benar
-menyimpan alamat sebuah variabel.
+> **Catatan:** khusus tipe `char`, `cout` menganggap `&a` dan `&arr[4]`
+> sebagai string gaya C, sehingga yang tampil berupa karakter (bisa acak),
+> bukan alamat. Untuk menampilkan alamatnya gunakan
+> `cout << static_cast<void*>(&a);`.
+
+Pada array, `arr[3]` mengakses elemen keempat karena indeks dimulai dari
+`0`. Program ini menjadi dasar sebelum membahas pointer yang menyimpan
+alamat sebuah variabel.
 
 ### Konsep yang Dipelajari
 
@@ -325,7 +449,9 @@ menyimpan alamat sebuah variabel.
 
 ------------------------------------------------------------------------
 
-# 6. Guided Pointer 2 --- Pointer Menunjuk Variabel
+<a id="g6"></a>
+
+## 6. Guided Pointer 2 --- Pointer Menunjuk Variabel
 
 ### Coding
 
@@ -351,6 +477,12 @@ int main() {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_pointer2.png" alt="Screenshot guided pointer2" width="700">
+</p>
+
 ### Penjelasan
 
 Program `pointer2.cpp` memperlihatkan cara sebuah pointer digunakan
@@ -375,7 +507,9 @@ variabel, alamat variabel, pointer, dan nilai yang ditunjuk pointer.
 
 ------------------------------------------------------------------------
 
-# 7. Guided Pointer 3 --- Array Satu Dimensi dan Dua Dimensi
+<a id="g7"></a>
+
+## 7. Guided Pointer 3 --- Array Satu Dimensi dan Dua Dimensi
 
 ### Coding
 
@@ -423,6 +557,12 @@ int main() {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_pointer3.png" alt="Screenshot guided pointer3" width="700">
+</p>
+
 ### Penjelasan
 
 Program `pointer3.cpp` memperlihatkan penggunaan array satu dimensi dan
@@ -448,7 +588,9 @@ penggunaan perulangan untuk memproses banyak data.
 
 ------------------------------------------------------------------------
 
-# 8. Guided Pointer 4 --- String dan Array Karakter
+<a id="g8"></a>
+
+## 8. Guided Pointer 4 --- String dan Array Karakter
 
 ### Coding
 
@@ -465,6 +607,12 @@ int main() {
     return 0;
 }
 ```
+
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_pointer4.png" alt="Screenshot guided pointer4" width="700">
+</p>
 
 ### Penjelasan
 
@@ -487,7 +635,9 @@ keempat. Karena indeks dimulai dari `0`, karakter pada indeks `0` adalah
 
 ------------------------------------------------------------------------
 
-# 9. Guided Function --- Fungsi `maks3`
+<a id="g9"></a>
+
+## 9. Guided Function --- Fungsi `maks3`
 
 ### Coding
 
@@ -527,6 +677,12 @@ int maks3(int a, int b, int c) {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_function.png" alt="Screenshot guided function" width="700">
+</p>
+
 ### Penjelasan
 
 Program `function.cpp` memperkenalkan konsep **function** atau fungsi.
@@ -553,7 +709,9 @@ nilai terbesar menggunakan `return`.
 
 ------------------------------------------------------------------------
 
-# 10. Guided Parameter Function --- Call by Value, Pointer, dan Reference
+<a id="g10"></a>
+
+## 10. Guided Parameter Function --- Call by Value, Pointer, dan Reference
 
 ### Coding
 
@@ -598,6 +756,12 @@ int main() {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_parameterfungsi.png" alt="Screenshot guided parameterfungsi" width="700">
+</p>
+
 ### Penjelasan
 
 Program `parameterfungsi.cpp` membandingkan tiga cara pengiriman
@@ -627,7 +791,9 @@ yang berada di luar fungsi.
 
 ------------------------------------------------------------------------
 
-# 11. Guided Procedure --- Procedure `tulis`
+<a id="g11"></a>
+
+## 11. Guided Procedure --- Procedure `tulis`
 
 ### Coding
 
@@ -654,6 +820,12 @@ void tulis(int x) {
 }
 ```
 
+### 📸 Screenshot
+
+<p align="center">
+  <img src="guided_prosedure.png" alt="Screenshot guided prosedure" width="700">
+</p>
+
 ### Penjelasan
 
 Program `procedure.cpp` memperkenalkan **procedure**, yaitu fungsi yang
@@ -679,7 +851,11 @@ sehingga `main()` menjadi lebih terstruktur.
 
 ------------------------------------------------------------------------
 
-# C. UNGUIDED / LATIHAN MODUL 2
+<a id="unguided"></a>
+
+# 🧩 D. UNGUIDED / LATIHAN MODUL 2
+
+<a id="s1"></a>
 
 ## Nomor 1 --- Operasi Matriks 3 × 3
 
@@ -798,8 +974,14 @@ Matriks B:
 
 ### Screenshot Output
 
-![Output Unguided Nomor 1](laprak2_soal1.png)
-![Output Unguided Nomor 1](laprak2_soal1(2).png)
+<p align="center">
+  <img src="laprak2_soal1.png" alt="Screenshot laprak2_soal1.png" width="700">
+</p>
+
+<p align="center">
+  <img src="laprak2_soal1(2).png" alt="Screenshot laprak2_soal1(2).png" width="700">
+</p>
+
 
 ### Output
 
@@ -837,7 +1019,9 @@ penjumlahan.
 
 ------------------------------------------------------------------------
 
-# Nomor 2 --- Pointer dan Reference untuk Menukar 3 Variabel
+<a id="s2"></a>
+
+## Nomor 2 --- Pointer dan Reference untuk Menukar 3 Variabel
 
 ### Soal
 
@@ -921,7 +1105,10 @@ c = 8
 
 ### Screenshot Output
 
-![Output Unguided Nomor 2](laprak2_soal2.png)
+<p align="center">
+  <img src="laprak2_soal2.png" alt="Screenshot laprak2_soal2.png" width="700">
+</p>
+
 
 ### Output
 
@@ -952,7 +1139,9 @@ salinan data.
 
 ------------------------------------------------------------------------
 
-# Nomor 3 --- Array 1 Dimensi, Minimum, Maksimum, Rata-rata, dan Menu
+<a id="s3"></a>
+
+## Nomor 3 --- Array 1 Dimensi, Minimum, Maksimum, Rata-rata, dan Menu
 
 ### Soal
 
@@ -1071,10 +1260,22 @@ int main() {
 
 ### Screenshot Output
 
-![Output Unguided Nomor 3](laprak2_soal3(1).png)
-![Output Unguided Nomor 3](laprak2_soal3(2).png)
-![Output Unguided Nomor 3](laprak2_soal3(3).png)
-![Output Unguided Nomor 3](laprak2_soal3(4).png)
+<p align="center">
+  <img src="laprak2_soal3(1).png" alt="Screenshot laprak2_soal3(1).png" width="700">
+</p>
+
+<p align="center">
+  <img src="laprak2_soal3(2).png" alt="Screenshot laprak2_soal3(2).png" width="700">
+</p>
+
+<p align="center">
+  <img src="laprak2_soal3(3).png" alt="Screenshot laprak2_soal3(3).png" width="700">
+</p>
+
+<p align="center">
+  <img src="laprak2_soal3(4).png" alt="Screenshot laprak2_soal3(4).png" width="700">
+</p>
+
 
 ### Contoh Output untuk Menu 1
 
@@ -1123,45 +1324,9 @@ materi function pada Modul 02.
 
 ------------------------------------------------------------------------
 
-# D. Kesimpulan
+<a id="kesimpulan"></a>
 
-Dari rangkaian Guided Modul 02 dapat dipahami bahwa array digunakan
-untuk menyimpan banyak data dengan tipe yang sama, mulai dari array satu
-dimensi sampai array berdimensi banyak. Array satu dimensi menggunakan
-satu indeks, sedangkan array dua, tiga, dan empat dimensi menggunakan
-jumlah indeks yang sesuai dengan dimensinya.
-
-Pointer memperkenalkan konsep alamat memori dan hubungan antara alamat
-dengan nilai yang tersimpan di dalamnya. Operator `&` digunakan untuk
-memperoleh alamat, sedangkan `*` digunakan untuk mengambil nilai yang
-ditunjuk pointer. Konsep tersebut kemudian digunakan pada parameter
-pointer untuk mengubah data asli.
-
-Materi function dan procedure membuat program menjadi lebih terstruktur.
-Function dapat mengembalikan nilai menggunakan `return`, sedangkan
-procedure menggunakan `void` dan digunakan untuk menjalankan suatu
-proses tanpa mengembalikan nilai. Parameter function memungkinkan data
-dikirim ke fungsi, dengan perbedaan antara call by value, call by
-pointer, dan call by reference.
-
-Ketiga soal unguided menerapkan materi tersebut secara langsung. Soal
-pertama menggunakan array dua dimensi untuk operasi matriks, soal kedua
-menggunakan pointer dan reference untuk menukar nilai, sedangkan soal
-ketiga menggabungkan array satu dimensi, function, perulangan,
-percabangan, dan menu `switch-case`.
-
-------------------------------------------------------------------------
-
-## E. Penutup
-
-Laporan ini disusun berdasarkan urutan pembelajaran praktikum Modul 02,
-yaitu **Array 1 sampai 4, Pointer 1 sampai 4, Function, Parameter
-Function, Procedure, kemudian Latihan/Undguided Modul 02**. Setiap
-bagian diberikan penjelasan mengenai fungsi kode dan konsep yang
-digunakan agar hubungan antara materi guided dengan soal latihan dapat
-terlihat dengan jelas.
-
-## Kesimpulan
+# ✅ E. KESIMPULAN
 
 Praktikum Struktur Data Modul 2 memberikan pemahaman dasar mengenai cara menyimpan, mengakses, dan mengolah data menggunakan **array, pointer, function, parameter function, dan procedure** pada bahasa C++. Materi guided disusun secara bertahap, dimulai dari array satu dimensi pada `array1.cpp`, kemudian berkembang menjadi array dua dimensi pada `array2.cpp`, array tiga dimensi pada `array3.cpp`, dan array empat dimensi pada `array4.cpp`. Dari rangkaian tersebut dapat dipahami bahwa semakin banyak dimensi yang digunakan, semakin banyak indeks yang diperlukan untuk mengakses sebuah elemen, tetapi prinsip dasarnya tetap sama, yaitu elemen array diakses menggunakan indeks yang dimulai dari `0`.
 
@@ -1169,39 +1334,42 @@ Materi kemudian dilanjutkan dengan pointer melalui `pointer1.cpp` sampai `pointe
 
 Setelah array dan pointer, praktikum membahas function, parameter function, dan procedure. Function digunakan untuk memecah program menjadi bagian-bagian yang memiliki tugas tertentu sehingga program menjadi lebih terstruktur dan dapat digunakan kembali. Contoh `maks3()` menunjukkan bagaimana sebuah fungsi dapat menerima beberapa parameter, melakukan proses pencarian nilai maksimum, kemudian mengembalikan hasil menggunakan `return`. Pada materi parameter function dipelajari perbedaan **call by value, call by pointer, dan call by reference**. Call by value bekerja dengan menyalin nilai sehingga perubahan di dalam fungsi tidak mengubah variabel asli. Sebaliknya, penggunaan pointer maupun reference memungkinkan fungsi mengakses dan mengubah data yang berada pada variabel pemanggil.
 
-Procedure pada contoh `tulis(int x)` digunakan untuk menjalankan suatu proses tanpa mengembalikan nilai kepada pemanggil karena menggunakan tipe `void`. Dengan demikian, materi function dan procedure melengkapi materi array dan pointer karena data yang disimpan dalam array atau variabel dapat diproses melalui fungsi yang dibuat secara modular.
-
-Pada bagian **Unguided/Latihan Modul 2**, konsep-konsep tersebut diterapkan dalam bentuk permasalahan pemrograman. Penyelesaian soal menggunakan struktur data array, pointer/reference, function, parameter, percabangan, perulangan, dan `switch-case` sesuai kebutuhan masing-masing soal. Hal ini menunjukkan bahwa materi yang dipelajari pada guided bukan hanya contoh kode yang berdiri sendiri, tetapi menjadi dasar untuk menyelesaikan permasalahan pemrograman yang lebih terstruktur.
-
 Secara keseluruhan, Modul 2 membantu membangun pemahaman mengenai hubungan antara **data, indeks, alamat memori, fungsi, dan parameter** dalam C++. Pemahaman terhadap konsep-konsep tersebut menjadi dasar penting untuk mempelajari struktur data yang lebih lanjut, karena banyak struktur data dan algoritma menggunakan array, pointer, serta fungsi sebagai komponen pembentuknya.
 
-## Daftar Pustaka
+---
 
-1. cppreference.com. **Array declaration**. Dokumentasi referensi bahasa C++ mengenai deklarasi array, indeks, array multidimensi, dan hubungan array dengan pointer.  
+<a id="pustaka"></a>
+
+# 🔖 F. DAFTAR PUSTAKA
+
+1. Fakultas Informatika, Telkom University. **Modul Praktikum Struktur Data, Modul 2: Pengenalan Bahasa C++ (Bagian Kedua)**, hlm. 21–31.
+
+2. cppreference.com. **Array declaration**. Dokumentasi referensi bahasa C++ mengenai deklarasi array, indeks, array multidimensi, dan hubungan array dengan pointer.  
    https://en.cppreference.com/w/cpp/language/array
 
-2. cppreference.com. **Functions**. Dokumentasi referensi bahasa C++ mengenai deklarasi, definisi, parameter, dan pemanggilan fungsi.  
+3. cppreference.com. **Functions**. Dokumentasi referensi bahasa C++ mengenai deklarasi, definisi, parameter, dan pemanggilan fungsi.  
    https://en.cppreference.com/w/cpp/language/functions
 
-3. cppreference.com. **Pointer declaration**. Dokumentasi referensi bahasa C++ mengenai pointer dan penggunaan alamat serta dereferencing.  
+4. cppreference.com. **Pointer declaration**. Dokumentasi referensi bahasa C++ mengenai pointer dan penggunaan alamat serta dereferencing.  
    https://en.cppreference.com/w/cpp/language/pointer
 
-4. Microsoft Learn. **References (C++)**. Dokumentasi mengenai reference pada C++, termasuk deklarasi dan penggunaan reference untuk mengakses objek yang sama.  
+5. Microsoft Learn. **References (C++)**. Dokumentasi mengenai reference pada C++, termasuk deklarasi dan penggunaan reference untuk mengakses objek yang sama.  
    https://learn.microsoft.com/en-us/cpp/cpp/references-cpp
 
-5. GeeksforGeeks. **Arrays in C++**. Materi pengantar mengenai array, indeks array, deklarasi, dan penggunaan array dalam program C++.  
+6. GeeksforGeeks. **Arrays in C++**. Materi pengantar mengenai array, indeks array, deklarasi, dan penggunaan array dalam program C++.  
    https://www.geeksforgeeks.org/cpp/cpp-arrays/
 
-6. GeeksforGeeks. **Pointers and References in C++**. Materi mengenai pointer, reference, dereferencing, serta perbedaan dan penggunaan keduanya dalam parameter fungsi.  
+7. GeeksforGeeks. **Pointers and References in C++**. Materi mengenai pointer, reference, dereferencing, serta perbedaan dan penggunaan keduanya dalam parameter fungsi.  
    https://www.geeksforgeeks.org/cpp/pointers-vs-references-cpp/
 
-7. GeeksforGeeks. **Pointers vs Array in C++**. Materi mengenai hubungan dan perbedaan array dengan pointer dalam bahasa C++.  
+8. GeeksforGeeks. **Pointers vs Array in C++**. Materi mengenai hubungan dan perbedaan array dengan pointer dalam bahasa C++.  
    https://www.geeksforgeeks.org/cpp/pointers-vs-array-in-cpp/
 
 ### Kesesuaian Referensi dengan Materi Praktikum
 
 | Materi Praktikum | Referensi yang Relevan |
 |---|---|
+| Seluruh materi dan dasar teori | Modul Praktikum Struktur Data, Modul 2 |
 | Array 1–4 | cppreference – Array declaration; GeeksforGeeks – Arrays in C++ |
 | Pointer 1–4 | cppreference – Pointer declaration; GeeksforGeeks – Pointers and References in C++ |
 | Hubungan array dan pointer | GeeksforGeeks – Pointers vs Array in C++; cppreference – Array declaration |
@@ -1210,3 +1378,11 @@ Secara keseluruhan, Modul 2 membantu membangun pemahaman mengenai hubungan antar
 | Call by value, pointer, dan reference | GeeksforGeeks – Pointers and References in C++; Microsoft Learn – References (C++) |
 | Procedure / `void` function | cppreference – Functions |
 | Latihan Modul 2 | Gabungan konsep array, pointer/reference, function, parameter, perulangan, dan percabangan dari referensi di atas |
+
+---
+
+<div align="center">
+
+**Rakhmat Pratama · 109082530037 · S1IF-13-01**
+
+</div>
